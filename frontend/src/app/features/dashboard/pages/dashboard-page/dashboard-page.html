@@ -1,0 +1,11 @@
+<h1>Dashboard</h1>
+
+<p>Software quality and defect management overview</p>
+
+<app-dashboard-stats
+  [totalDefects]="totalDefects()"
+  [openDefects]="openDefects()"
+  [inProgressDefects]="inProgressDefects()"
+  [resolvedDefects]="resolvedDefects()"
+  [resolutionRate]="resolutionRate()"
+/>

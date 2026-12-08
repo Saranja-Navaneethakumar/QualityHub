@@ -1,0 +1,35 @@
+<a routerLink="/defects">← Back to Defects</a>
+
+@if (defect(); as item) {
+
+  <h1>{{ item.title }}</h1>
+
+  <p>{{ item.description }}</p>
+
+  <p><strong>ID:</strong> {{ item.id }}</p>
+
+  <p><strong>Severity:</strong> {{ item.severity }}</p>
+
+  <p><strong>Status:</strong> {{ item.status }}</p>
+
+  <p><strong>Assigned To:</strong> {{ item.assignedTo }}</p>
+
+  <p><strong>Created:</strong> {{ item.createdAt }}</p>
+
+  <div class="actions">
+
+    <a [routerLink]="['/defects', item.id, 'edit']"> Edit Defect </a>
+
+    <button type="button" (click)="deleteDefect(item.id)">
+      Delete Defect
+    </button>
+
+  </div>
+
+} @else {
+
+  <h1>Defect not found</h1>
+
+  <p>The requested defect does not exist.</p>
+
+}

@@ -1,0 +1,182 @@
+ <!-- <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Defect Title</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+            <th>Created Date</th>
+            <th>Age</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (defect of defects(); track defect.id) {
+            <tr [appDefectHighlight] = "defect.severity">
+              <td>{{ defect.id }}</td>
+              <td
+                [ngStyle]="{
+                  'font-weight': defect.severity === 'Critical'
+                    ? '700'
+                    : '400'
+                }"
+              >
+                {{ defect.title }}
+              </td>
+             
+              <td>
+                <span class="severity-badge"
+                  [ngClass] = "{
+                    'critical':defect.severity === 'Critical',
+                    'high': defect.severity === 'High',
+                    'medium': defect.severity === 'Medium',
+                    'low': defect.severity === 'Low'
+                  }">
+                    {{defect.severity | uppercase}}
+                </span>
+              </td>
+              <td>
+                
+                <select
+                  class="status-select"
+                  [value]="defect.status"
+                  [attr.aria-label]="'Change status of defect ' + defect.id"
+                  (change)="onStatusChange(defect.id, $event)"
+                >
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </td>
+              <td>{{ defect.assignedTo }}</td>
+              <td>{{defect.createdAt | date:'dd MMM yyyy'}}</td>
+              <td class="defect-age">
+                {{ defect.createdAt | defectAge:'long':currentDate() }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No defects found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div> -->
+<div class="table-container">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Defect Title</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>Assigned To</th>
+        <th>Created Date</th>
+        <th>Age</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (defect of defects(); track defect.id) {
+
+        <tr [appDefectHighlight]="defect.severity">
+
+          <td>{{ defect.id }}</td>
+
+          <td
+            [ngStyle]="{
+              'font-weight':
+                defect.severity === 'Critical'
+                  ? '700'
+                  : '400'
+            }"
+          >
+            <a [routerLink]="['/defects', defect.id]">{{ defect.title }}</a>
+          </td>
+
+          <td>
+            <span
+              class="severity-badge"
+              [ngClass]="{
+                'critical': defect.severity === 'Critical',
+                'high': defect.severity === 'High',
+                'medium': defect.severity === 'Medium',
+                'low': defect.severity === 'Low'
+              }"
+            >
+              {{ defect.severity | uppercase }}
+            </span>
+          </td>
+
+          <td>
+
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'open': defect.status === 'Open',
+                'in-progress': defect.status === 'In Progress',
+                'resolved': defect.status === 'Resolved',
+                'closed': defect.status === 'Closed'
+              }"
+            >
+              {{ defect.status }}
+            </span>
+
+            <select
+              class="status-select"
+              [value]="defect.status"
+              [attr.aria-label]="
+                'Change status of defect ' + defect.id
+              "
+              (change)="onStatusChange(defect.id, $event)"
+            >
+              <option value="Open">Open</option>
+
+              <option value="In Progress">
+                In Progress
+              </option>
+
+              <option value="Resolved">Resolved</option>
+
+              <option value="Closed">Closed</option>
+
+            </select>
+
+          </td>
+
+          <td>{{ defect.assignedTo }}</td>
+
+          <td>
+            {{ defect.createdAt | date:'dd MMM yyyy' }}
+          </td>
+
+          <td class="defect-age">
+            {{
+              defect.createdAt
+                | defectAge:'long':currentDate()
+            }}
+          </td>
+
+        </tr>
+
+      } @empty {
+
+        <tr>
+          <td colspan="7">No defects found.</td>
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+</div>

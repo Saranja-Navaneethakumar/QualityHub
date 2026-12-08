@@ -1,0 +1,40 @@
+<section class="dashboard-stats">
+
+    <!-- <article class="stat-card total">
+      <h2>Total Defects</h2>
+      <strong>{{ totalDefects() }}</strong> -->
+       <!-- <strong>{{ totalDefects() }}</strong> //traditional -->
+    <!-- </article> -->
+     <app-card accentColor="#6366f1">
+      <h2 card-header #cardTitle>Total Defects</h2>
+      <strong>{{totalDefects()}}</strong>
+      <span card-footer>All reported defects</span>
+     </app-card>
+
+    <app-card accentColor="#dc2626">
+      <h2 card-header>Open Defects</h2>
+      <strong>{{openDefects()}}</strong>
+      <span card-footer>Awaiting actions</span>
+     </app-card>
+
+    <app-card accentColor="#2563eb">
+      <h2 card-header>In Progress</h2>
+      <strong>{{ inProgressDefects() }}</strong>
+      <span card-footer>Currently being investigated</span>
+    </app-card>
+
+    <app-card accentColor="#16a34a">
+      <h2 card-header>Resolved</h2>
+      <strong>{{ resolvedDefects() }}</strong>
+      <span card-footer>Successfully resolved</span>
+    </app-card>
+
+    <app-card accentColor="#8b5cf6">
+      <h2 card-header>Resolution Rate</h2>
+      <strong>
+        {{ resolutionRate() | percent:'1.0-1' }}
+      </strong>
+      <span card-footer>Resolved / Total defects</span>
+    </app-card>
+
+  </section>

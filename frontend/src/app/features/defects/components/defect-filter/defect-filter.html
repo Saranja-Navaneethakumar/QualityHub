@@ -1,0 +1,70 @@
+<section class="filter-container">
+
+  <div class="filter-field">
+
+    <label for="defect-search">
+      Search Defects
+    </label>
+
+    <input
+      #searchInput
+      id="defect-search"
+      type="search"
+      placeholder="Search by defect title..."
+      [(ngModel)]="searchTerm"
+    />
+    
+
+  </div>
+
+  <div class="filter-field">
+
+    <label for="severity-filter">
+      Severity
+    </label>
+
+    <select
+      id="severity-filter"
+      [(ngModel)]="selectedSeverity"
+    >
+
+      <option value="All">All Severities</option>
+      <option value="Critical">Critical</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+
+    </select>
+
+  </div>
+
+  <div class="filter-field">
+
+    <label for="status-filter">
+      Status
+    </label>
+
+    <select
+      id="status-filter"
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="All">All Statuses</option>
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Resolved">Resolved</option>
+      <option value="Closed">Closed</option>
+
+    </select>
+
+  </div>
+
+  <button
+    type="button"
+    class="clear-button"
+    (click)="clearFilters()"
+  >
+    Clear Filters
+  </button>
+
+</section>

@@ -1,0 +1,69 @@
+<p>defects-page works!</p>
+<main class="welcome-container">
+
+  <h1>{{ title() }}</h1>
+  <p>{{ subtitle() }}</p>
+
+  <!-- <app-dashboard-stats [totalDefects]="totalDefects()"
+    [openDefects]="openDefects()"
+    [inProgressDefects]="inProgressDefects()"
+    [resolvedDefects]="resolvedDefects()"
+    [resolutionRate]="resolutionRate()"/> -->
+  
+  <section class="defect-list">
+
+    <div class="defect-list-header">
+      <h2>
+        Reported Defects ({{ defects().length }})
+      </h2>
+      <button
+        type="button"
+        class="search-button"
+        (click)="focusDefectSearch()">Search Defects
+      </button>
+      <a
+        routerLink="/defects/new"
+        class="create-button"
+      >
+        + Create Defect
+      </a>
+    </div>
+
+    @if (hasCriticalDefects()){
+      <div class="alert alert-danger">
+        Attention: Crirtical defects require immendiate action.
+      </div>
+    } @else {
+      <div class="alert alert-success">
+        No active critical defects
+      </div>
+    }
+
+    <app-defect-filter
+      [(searchTerm)]="searchTerm"
+      [(selectedSeverity)]="selectedSeverity"
+      [(selectedStatus)]="selectedStatus"
+    />
+
+    <p class="filter-summary">
+      Showing {{filteredDefects().length}} of {{defects().length}} defects
+    </p>
+    
+    <app-defect-table
+      [defects]="filteredDefects()"
+      [currentDate]="currentDate()"
+      (statusChanged)="onDefectsStatusChanged($event)"
+    />
+    
+    <!-- @if (filteredDefects().length > 0) {
+      <app-defect-table
+      [defects]="filteredDefects()"
+      [currentDate]="currentDate()"
+      (statusChanged)="onDefectsStatusChanged($event)"
+    />} -->
+  </section>
+  
+
+</main>
+
+<!-- <router-outlet /> -->

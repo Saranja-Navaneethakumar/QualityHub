@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.sidebar {
+  background: #0f172a;
+  color: white;
+  padding: 24px 16px;
+}
+
+.brand {
+  margin-bottom: 40px;
+
+  h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+  }
+
+  span {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+
+    &:hover {
+      background: #1e293b;
+    }
+
+    &.active {
+      background: #6366f1;
+      color: white;
+    }
+  }
+}
+
+.main-area {
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.page-content {
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    margin-bottom: 16px;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+}

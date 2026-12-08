@@ -1,0 +1,13 @@
+<article class="card" [style.border-left-color]="accentColor()">
+
+    <header class="class-header">
+        <ng-content select="[card-header]"/>
+    </header>
+    <div class="card-body">
+        <ng-content/>
+    </div>
+    <footer class="card-footer">
+        <ng-content select="[card-footer]"/>
+    </footer>
+    
+</article>
