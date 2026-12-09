@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="QualityHub.Api/QualityHub.Api.csproj" />
+  <Project Path="QualityHub.Application/QualityHub.Application.csproj" />
+  <Project Path="QualityHub.Domain/QualityHub.Domain.csproj" />
+  <Project Path="QualityHub.Infrastructure/QualityHub.Infrastructure.csproj" />
+</Solution>

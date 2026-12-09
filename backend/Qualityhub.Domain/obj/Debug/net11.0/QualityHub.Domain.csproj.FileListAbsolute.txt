@@ -1,0 +1,13 @@
+C:\Angular\QualityHub\backend\QualityHub.Domain\bin\Debug\net11.0\QualityHub.Domain.deps.json
+C:\Angular\QualityHub\backend\QualityHub.Domain\bin\Debug\net11.0\QualityHub.Domain.dll
+C:\Angular\QualityHub\backend\QualityHub.Domain\bin\Debug\net11.0\QualityHub.Domain.pdb
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.AssemblyInfoInputs.cache
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.AssemblyInfo.cs
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.csproj.CoreCompileInputs.cache
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.sourcelink.json
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.dll
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\refint\QualityHub.Domain.dll
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityHub.Domain.pdb
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\ref\QualityHub.Domain.dll
+C:\Angular\QualityHub\backend\QualityHub.Domain\obj\Debug\net11.0\QualityH.BCB28643.Up2Date
