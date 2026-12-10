@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QualityHub.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2688464531d19591234162153d5341feda31b1fa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e28dc378b3cb7c6f1b2254635e605d14478c5066")]
 [assembly: System.Reflection.AssemblyProductAttribute("QualityHub.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QualityHub.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

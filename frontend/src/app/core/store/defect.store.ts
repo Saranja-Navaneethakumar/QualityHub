@@ -6,6 +6,7 @@ import { errorContext } from "rxjs/internal/util/errorContext";
 import { pipe,  switchMap,  concatMap,  tap,  catchError,  finalize,  EMPTY } from 'rxjs';
 import { DefectApiService } from "../services/defect-api";
 import { firstValueFrom } from "rxjs";
+import {  getHttpErrorMessage } from '../utils/http-error';
 
 type DefectState = {
     defects: Defect[];
@@ -107,12 +108,15 @@ export const DefectStore = signalStore( //Creates a reactive state management se
                     defects: [defect, ...state.defects]
                 }));
                 return true;
-            } catch {
+            } catch (error: unknown) {
+
                 patchState(store, {
-                    error: 'Failed to create defect.'
+                    error: getHttpErrorMessage(error)
                 });
+
                 return false;
-            } finally {
+
+                } finally {
                 patchState(store, {saving: false});
             }
         },
@@ -137,18 +141,19 @@ export const DefectStore = signalStore( //Creates a reactive state management se
 
                 return true;
 
-            } catch {
+            } catch (error: unknown) {
+
                 patchState(store, {
-                error: 'Failed to update defect.'
+                    error: getHttpErrorMessage(error)
                 });
 
                 return false;
 
-            } finally {
-                patchState(store, {
-                saving: false
-                });
-            }
+                } finally {
+                    patchState(store, {
+                    saving: false
+                    });
+                }
         },
 
     updateDefectStatus: rxMethod<{id: number;status: DefectStatus;}>(
@@ -202,9 +207,10 @@ export const DefectStore = signalStore( //Creates a reactive state management se
 
                 return true;
 
-            } catch {
+            } catch (error: unknown) {
+
                 patchState(store, {
-                error: 'Failed to delete defect.'
+                    error: getHttpErrorMessage(error)
                 });
 
                 return false;
@@ -215,7 +221,7 @@ export const DefectStore = signalStore( //Creates a reactive state management se
                 });
             }
         },
-        
+
         clearError(): void {
             patchState(store, {error: null});
         }
