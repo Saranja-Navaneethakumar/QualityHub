@@ -48,11 +48,42 @@
     <p class="filter-summary">
       Showing {{filteredDefects().length}} of {{defects().length}} defects
     </p>
+
+    @if (store.loading()) {
+      <div class="loading-message">
+        Loading defects from server...
+      </div>
+    }
+
+    @if (store.saving()) {
+      <div class="loading-message">
+        Saving changes...
+      </div>
+    }
+
+    @if (store.error(); as error) {
+      <div class="error-message">
+        <span>{{ error }}</span>
+
+        <button
+          type="button"
+          (click)="store.clearError()">
+          Dismiss
+        </button>
+
+        <button
+          type="button"
+          (click)="store.loadDefects()">
+          Refresh defects
+        </button>
+      </div>
+    }
     
     <app-defect-table
       [defects]="filteredDefects()"
       [currentDate]="currentDate()"
       (statusChanged)="onDefectsStatusChanged($event)"
+      (deleteRequested)="onDeleteDefect($event)"
     />
     
     <!-- @if (filteredDefects().length > 0) {

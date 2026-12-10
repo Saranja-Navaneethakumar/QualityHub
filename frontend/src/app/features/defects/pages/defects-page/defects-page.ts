@@ -1,4 +1,4 @@
-import { Component, signal, computed, effect, DestroyRef, inject, viewChild } from '@angular/core';
+import { Component, signal, computed, effect, DestroyRef, inject, viewChild, output } from '@angular/core';
 import { NgClass, NgStyle, DatePipe, UpperCasePipe,PercentPipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,7 @@ import { Defect, DefectStatus, DefectStatusChange, SeverityFilter, StatusFilter 
 import { DefectFilter } from '../../components/defect-filter/defect-filter';
 import { DefectService } from '../../../../core/services/defect-service';
 import { RouterLink } from '@angular/router';
+import { DefectStore } from '../../../../core/store/defect.store';
 
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 
@@ -45,8 +46,12 @@ export class DefectsPage {
   protected readonly title = signal('Qualityhub');
   protected readonly subtitle = signal('Software Quality Management Platform')
   private readonly defectService = inject(DefectService)
-  protected readonly defects = toSignal(this.defectService.defects$, { requireSync: true });
+  protected readonly store = inject(DefectStore);
+  protected readonly defects = this.store.defects;
+  protected readonly hasCriticalDefects = this.store.hasCriticalDefects;
+  // protected readonly defects = toSignal(this.defectService.defects$, { requireSync: true });
   protected readonly currentDate = signal<Date>(new Date());
+
   private readonly destroyRef  = inject(DestroyRef);
 
   protected readonly searchTerm = signal('');
@@ -95,13 +100,13 @@ export class DefectsPage {
 
   });
 
-  protected hasCriticalDefects = computed(
-    ()=> this.defects().some(
-      defect => defect.severity === 'Critical'
-      && defect.status !== 'Resolved'
-      && defect.status !== 'Closed'
-    )
-  )
+  // protected hasCriticalDefects = computed(
+  //   ()=> this.defects().some(
+  //     defect => defect.severity === 'Critical'
+  //     && defect.status !== 'Resolved'
+  //     && defect.status !== 'Closed'
+  //   )
+  // )
 
   protected readonly filteredDefects = computed(()=> {
     const search = this.debouncedSearchTerm();
@@ -125,7 +130,7 @@ export class DefectsPage {
   protected onDefectsStatusChanged(
    event:DefectStatusChange
   ):void {
-    this.updateDefectStatus(event.id, event.status);
+    this.store.updateDefectStatus({id:event.id, status:event.status});
   }
 
   // private loadDefects(): Defect[]{
@@ -144,5 +149,16 @@ export class DefectsPage {
 
   protected focusDefectSearch(): void {
     this.defectFilter()?.focusSearch();
+  }
+
+  protected async onDeleteDefect(id: number): Promise<void> {
+
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this defect?'
+    );
+
+    if (!confirmed) return;
+
+    await this.store.deleteDefect(id);
   }
 }

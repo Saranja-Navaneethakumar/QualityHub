@@ -1,5 +1,7 @@
-import { Component} from '@angular/core';
+import { Component, inject} from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Inject } from '@angular/core';
+import { DefectApiService } from './core/services/defect-api';
 // import { FormsModule } from '@angular/forms';
 // import { toSignal } from '@angular/core/rxjs-interop';
 // import { DefectHighlight } from './shared/directives/defect-highlight';
@@ -17,4 +19,21 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {  
+
+  private readonly apiService = inject(DefectApiService);
+
+  constructor()
+  {
+    // this.apiService.getAll().subscribe({
+    //   next:defects => {
+    //     console.log('Defects from SQL Server:', defects);
+    //   },
+    //   error: error => {
+    //      console.error('API connection failed:', error);
+    //   }
+      
+    // });
+
+    //SignalStore now handles the initial HTTP request, so this temporary subscription is unnecessary.
+  }
 }

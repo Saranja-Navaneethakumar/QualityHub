@@ -127,3 +127,16 @@ tbody tr {
   color: #64748b;
   white-space: nowrap;
 }
+
+.del-button {
+  background: #fee2e2;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: #991b1b;
+
+  &:hover {
+    background: #991b1b;
+    color: white;
+  }
+}

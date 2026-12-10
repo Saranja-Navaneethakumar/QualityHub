@@ -20,8 +20,13 @@
 
     <a [routerLink]="['/defects', item.id, 'edit']"> Edit Defect </a>
 
-    <button type="button" (click)="deleteDefect(item.id)">
-      Delete Defect
+    <button
+      type="button"
+      (click)="onDeleteDefect(item.id)"
+      [disabled]="store.saving() || store.loading()">
+
+      {{ store.saving() ? 'Deleting...' : 'Delete Defect' }}
+
     </button>
 
   </div>

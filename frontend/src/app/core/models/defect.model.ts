@@ -8,6 +8,10 @@ export type SeverityFilter = DefectSeverity | 'All';
 
 export type StatusFilter = DefectStatus | 'All';
 
+export type CreateDefectRequest = Pick< Defect, 'title'| 'description'| 'severity'| 'status' | 'assignedTo'>;
+
+export type UpdateDefectRequest = CreateDefectRequest;
+
 export interface Defect {
     id: number;
     title: string;
@@ -16,6 +20,7 @@ export interface Defect {
     status: DefectStatus;
     assignedTo: string;
     createdAt: string;
+    updatedAt?: string|null;
 }
 
 export interface DefectStatusChange {

@@ -4,16 +4,20 @@
   {{ isEditMode ? 'Edit Defect' : 'Create Defect' }}
 </h1>
 
-@if (isEditMode && !existingDefect) {
-  <p>Defect not found.</p>
+@if (loadingDefect()) {
+  <p>Loading defect...</p>
+} @else if (loadError(); as error) {
+  <div class="error-message" role="alert">
+    {{ error }}
+  </div>
 } @else {
-  <form [formGroup]="form" (ngSubmit)="save()">
+  <form [formGroup]="defectForm" (ngSubmit)="onSubmit()">
     <div class="form-field">
       <label for="title">Defect Title *</label>
 
       <input id="title" formControlName="title" />
 
-      @if (form.controls.title.touched && form.controls.title.invalid) {
+      @if (defectForm.controls.title.touched && defectForm.controls.title.invalid) {
         <small class="error"> Title must contain 5–100 characters. </small>
       }
     </div>
@@ -23,7 +27,7 @@
 
       <textarea id="description" formControlName="description" rows="5"> </textarea>
 
-      @if (form.controls.description.touched && form.controls.description.invalid) {
+      @if (defectForm.controls.description.touched && defectForm.controls.description.invalid) {
         <small class="error"> Description must contain at least 10 characters. </small>
       }
     </div>
@@ -57,16 +61,34 @@
 
       <input id="assignedTo" formControlName="assignedTo" />
 
-      @if (form.controls.assignedTo.touched && form.controls.assignedTo.invalid) {
+      @if (defectForm.controls.assignedTo.touched && defectForm.controls.assignedTo.invalid) {
         <small class="error"> Assignee is required. </small>
       }
     </div>
 
+    @if (store.error(); as error) {
+      <div class="error-message" role="alert">
+        {{ error }}
+      </div>
+    }
+
+
     <div class="actions">
       <a routerLink="/defects">Cancel</a>
 
-      <button type="submit">
-        {{ isEditMode ? 'Update Defect' : 'Save Defect' }}
+      <button
+        type="submit"
+        [disabled]="defectForm.invalid
+          || store.saving()
+          || store.loading()
+          || loadingDefect()
+          || loadError() !== null">
+
+        @if (store.saving()) {
+          {{ isEditMode ? 'Updating...' : 'Creating...' }}
+        } @else {
+          {{ isEditMode ? 'Update Defect' : 'Save Defect' }}
+        }
       </button>
     </div>
   </form>

@@ -19,6 +19,7 @@ export class DefectTable implements OnInit, OnChanges, AfterViewInit, OnDestroy 
   readonly defects = input.required<Defect[]>();
 
   readonly currentDate = input.required<Date>();
+  readonly deleteRequested = output<number>();
 
   readonly statusChanged = output<DefectStatusChange>();
 

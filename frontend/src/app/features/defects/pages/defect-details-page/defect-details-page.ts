@@ -1,11 +1,14 @@
 import { Component, inject, computed } from '@angular/core';
 
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  ActivatedRoute,
+  RouterLink,
+  Router
+} from '@angular/router';
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { DefectService } from '../../../../core/services/defect-service';
-import { Router } from '@angular/router';
+import { DefectStore } from '../../../../core/store/defect.store';
 
 @Component({
   selector: 'app-defect-details-page',
@@ -18,16 +21,10 @@ export class DefectDetailsPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  private readonly defectService =
-    inject(DefectService);
+  protected readonly store = inject(DefectStore);
 
   private readonly params = toSignal(
     this.route.paramMap,
-    { requireSync: true }
-  );
-
-  private readonly defects = toSignal(
-    this.defectService.defects$,
     { requireSync: true }
   );
 
@@ -35,13 +32,13 @@ export class DefectDetailsPage {
     () => Number(this.params().get('id'))
   );
 
-  protected readonly defect = computed(
-    () => this.defects().find(
+  protected readonly defect = computed(() =>
+    this.store.defects().find(
       d => d.id === this.defectId()
     )
   );
 
-  protected deleteDefect(id: number): void {
+  protected async onDeleteDefect(id: number): Promise<void> {
 
     const confirmed = window.confirm(
       'Are you sure you want to delete this defect?'
@@ -49,10 +46,10 @@ export class DefectDetailsPage {
 
     if (!confirmed) return;
 
-    this.defectService.deleteDefect(id);
+    const success = await this.store.deleteDefect(id);
 
-    this.router.navigate(['/defects']);
-
+    if (success) {
+      await this.router.navigate(['/defects']);
+    }
   }
-
 }

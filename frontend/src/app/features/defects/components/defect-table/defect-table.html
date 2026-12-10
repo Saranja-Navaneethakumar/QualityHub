@@ -80,6 +80,7 @@
         <th>Assigned To</th>
         <th>Created Date</th>
         <th>Age</th>
+        <th>Action</th>
       </tr>
     </thead>
 
@@ -165,12 +166,20 @@
             }}
           </td>
 
+          <td>
+            <button class="del-button"
+              type="button"
+              (click)="deleteRequested.emit(defect.id)">
+              Delete
+            </button>
+          </td>
+
         </tr>
 
       } @empty {
 
         <tr>
-          <td colspan="7">No defects found.</td>
+          <td colspan="8">No defects found.</td>
         </tr>
 
       }
